@@ -1,0 +1,405 @@
+
+<h2 class="sr-only">Guide de choix — plans Claude pour SARL de formation 5 personnes</h2>
+
+<style>
+:root{--bl:#185FA5;--bl-lt:#E6F1FB;--bl-dk:#0C447C;--tl:#1D9E75;--tl-lt:#E1F5EE;--tl-dk:#085041;--am:#BA7517;--am-lt:#FAEEDA;--am-dk:#633806;--rd:#D85A30;--gy:#888780}
+*{box-sizing:border-box}
+.root{padding:0 0 2.5rem;font-size:14px}
+.hero{border-bottom:0.5px solid var(--color-border-tertiary);padding:1.75rem 0 1.5rem;margin-bottom:1.75rem}
+.hero-label{font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--color-text-secondary);text-transform:uppercase;margin:0 0 6px}
+.hero-title{font-size:26px;font-weight:500;color:var(--color-text-primary);margin:0 0 6px;line-height:1.25}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--color-border-tertiary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.75rem}
+.kpi{background:var(--color-background-primary);padding:1rem 1.125rem;transition:background .25s}
+.kpi-n{font-size:28px;font-weight:500;color:var(--color-text-primary);line-height:1;margin:0 0 4px}
+.kpi-n.accent{color:var(--bl)}
+.kpi-l{font-size:11px;color:var(--color-text-secondary);margin:0}
+.nav{display:flex;gap:0;margin-bottom:2rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.nav-btn{background:transparent;border:none;border-bottom:2px solid transparent;padding:.625rem 1.125rem;font-size:13px;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;margin-bottom:-1px;transition:color .15s,border-color .15s,background .2s}
+.nav-btn:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.nav-btn.on{color:var(--bl);border-bottom-color:var(--bl);font-weight:500;background:var(--bl-lt)}
+.tab-content{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:1.75rem}
+.plan-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.125rem;cursor:pointer;transition:border-color .2s;position:relative;overflow:hidden;background:var(--color-background-primary)}
+.plan-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--color-border-tertiary);transition:background .2s}
+.plan-card:hover{border-color:var(--color-border-secondary)}
+.plan-card.star::before{background:var(--bl)}
+.plan-card.star{border-color:var(--bl)}
+.plan-card.on::before{background:var(--card-color,var(--bl))}
+.plan-card.on{border-color:var(--card-color,var(--bl))}
+.plan-tag{font-size:11px;color:var(--color-text-secondary);margin:0 0 8px;letter-spacing:.03em}
+.plan-tag.blue{color:var(--bl-dk)}
+.plan-name{font-size:15px;font-weight:500;color:var(--color-text-primary);margin:0 0 10px}
+.plan-price{font-size:30px;font-weight:500;color:var(--color-text-primary);line-height:1;margin:0}
+.plan-price-unit{font-size:12px;font-weight:400;color:var(--color-text-secondary)}
+.plan-total{font-size:12px;color:var(--color-text-secondary);margin:4px 0 14px}
+.plan-feats{list-style:none;padding:0;margin:0;border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;display:flex;flex-direction:column;gap:5px}
+.plan-feats li{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--color-text-secondary);line-height:1.45}
+.fi{font-size:13px;flex-shrink:0;margin-top:.5px}
+.fi.ok{color:var(--tl)}.fi.no{color:var(--rd)}.fi.mid{color:var(--am)}
+.detail-panel{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;margin-bottom:1.75rem;transition:border-color .2s}
+.detail-header{padding:1.25rem 1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;transition:background .2s}
+.detail-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px}
+.detail-desc{font-size:13px;color:var(--color-text-secondary);margin:0}
+.detail-badge{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s}
+.detail-body{padding:1.25rem 1.5rem}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.875rem 2rem}
+.dg-item .dl{font-size:11px;color:var(--color-text-secondary);margin:0 0 2px;letter-spacing:.03em}
+.dg-item .dv{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0}
+.insight{display:flex;gap:12px;align-items:flex-start;margin-top:1.125rem;padding-top:1.125rem;border-top:0.5px solid var(--color-border-tertiary)}
+.insight-icon{width:30px;height:30px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:background .2s,color .2s}
+.insight-text{font-size:12.5px;color:var(--color-text-secondary);margin:0;line-height:1.65}
+.insight-text strong{transition:color .2s}
+.vs-header-row{display:grid;grid-template-columns:1fr 48px 1fr}
+.vs-head{padding:1.25rem 1.5rem 1rem;border:0.5px solid var(--color-border-tertiary);border-bottom:none;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;background:var(--color-background-primary)}
+.vs-head.cl{border-color:var(--bl)}
+.vs-mid-top{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.vs-name{font-size:15px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px}
+.vs-by{font-size:12px;color:var(--color-text-secondary);margin:0 0 8px}
+.vs-price{font-size:26px;font-weight:500;color:var(--color-text-primary);margin:0}
+.vs-price sub{font-size:12px;font-weight:400;color:var(--color-text-secondary);vertical-align:middle}
+.vs-total{font-size:12px;color:var(--color-text-secondary);margin:3px 0 0}
+.vs-rows{display:grid;grid-template-columns:1fr 48px 1fr}
+.vs-cat{background:var(--color-background-secondary);padding:7px 1.5rem;font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.06em;text-transform:uppercase;border-left:0.5px solid var(--bl);border-bottom:0.5px solid var(--color-border-tertiary)}
+.vs-cat-mid{background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.vs-cat-r{background:var(--color-background-secondary);padding:7px 1.5rem;font-size:11px;border-right:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary);border-left:0.5px solid var(--color-border-tertiary)}
+.vs-cell{padding:11px 1.5rem;font-size:12.5px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);border-left:0.5px solid var(--bl);line-height:1.5}
+.vs-cell-mid{display:flex;align-items:center;justify-content:center;border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;font-weight:500}
+.vs-cell-r{padding:11px 1.5rem;font-size:12.5px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);border-right:0.5px solid var(--color-border-tertiary);border-left:0.5px solid var(--color-border-tertiary);line-height:1.5}
+.vs-cell.win{background:var(--tl-lt);color:var(--tl-dk)}
+.vs-cell-r.win{background:var(--tl-lt);color:var(--tl-dk)}
+.win-tag{font-size:10px;font-weight:500;background:var(--tl);color:#fff;padding:1px 6px;border-radius:20px;display:inline-block;margin-left:5px;vertical-align:middle}
+.vs-foot{display:grid;grid-template-columns:1fr 48px 1fr}
+.vs-foot-cl{padding:1rem 1.5rem;border:0.5px solid var(--bl);border-top:none;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg);text-align:center}
+.vs-foot-r{padding:1rem 1.5rem;border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg);text-align:center}
+.vs-foot-mid{border-bottom:0.5px solid var(--color-border-tertiary)}
+.score-num{font-size:32px;font-weight:500;margin:0 0 3px}
+.score-num.bl{color:var(--bl)}.score-num.gy{color:var(--gy)}
+.score-sub{font-size:12px;color:var(--color-text-secondary);margin:0}
+.sim-box{border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.25rem;border:0.5px solid var(--color-border-tertiary)}
+.sim-head{padding:1.25rem 1.5rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:16px;transition:background .35s,border-color .35s}
+.sim-head label{font-size:13px;font-weight:500;white-space:nowrap;transition:color .35s}
+.sim-val{font-size:22px;font-weight:500;min-width:32px;transition:color .35s}
+.sim-caption{font-size:12px;transition:color .35s;white-space:nowrap}
+.sim-rows{padding:.5rem 0}
+.sim-row{display:flex;align-items:center;justify-content:space-between;padding:10px 1.5rem;gap:1rem;transition:background .3s}
+.sim-row+.sim-row{border-top:0.5px solid var(--color-border-tertiary)}
+.sim-name{font-size:13px;color:var(--color-text-secondary)}
+.sim-name.hl{font-weight:500}
+.sim-tag{font-size:11px;margin-left:6px;color:var(--color-text-secondary)}
+.sim-price{font-size:13px;font-weight:500;color:var(--color-text-primary);text-align:right;white-space:nowrap}
+.sim-bar-wrap{flex:1;height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;max-width:100px}
+.sim-bar{height:100%;border-radius:3px;transition:width .35s,background .35s}
+.info-note{display:flex;gap:10px;align-items:flex-start;padding:1rem 1.5rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:1.75rem}
+.info-note i{color:var(--bl);font-size:16px;flex-shrink:0;margin-top:1px}
+.info-note p{font-size:12.5px;color:var(--color-text-secondary);margin:0;line-height:1.65}
+.info-note p strong{color:var(--bl-dk)}
+.info-note p a{color:var(--bl)}
+.glossary{display:flex;flex-direction:column;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.glos-item{display:grid;grid-template-columns:44px 1fr;border-bottom:0.5px solid var(--color-border-tertiary)}
+.glos-item:last-child{border-bottom:none}
+.glos-icon{background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;border-right:0.5px solid var(--color-border-tertiary);color:var(--bl);font-size:18px}
+.glos-body{padding:1rem 1.25rem}
+.glos-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 4px}
+.glos-text{font-size:12.5px;color:var(--color-text-secondary);margin:0;line-height:1.65}
+.glos-text strong{color:var(--bl-dk)}
+.verdict-hero{border-left:3px solid var(--bl);padding:1.25rem 1.5rem;margin-bottom:1.75rem;background:var(--bl-lt);border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.verdict-eyebrow{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--bl);text-transform:uppercase;margin:0 0 6px}
+.verdict-headline{font-size:18px;font-weight:500;color:var(--bl-dk);margin:0 0 8px;line-height:1.35}
+.verdict-body{font-size:13px;color:var(--bl-dk);margin:0;line-height:1.7}
+.sec-divider{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--color-text-secondary);text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.crit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.75rem}
+.crit-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.125rem;background:var(--color-background-primary)}
+.crit-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.crit-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.crit-label{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.crit-body{font-size:12px;color:var(--color-text-secondary);margin:0 0 8px;line-height:1.6}
+.crit-bar-wrap{height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden}
+.crit-bar{height:100%;border-radius:2px}
+.crit-caption{font-size:11px;margin:4px 0 0}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.choice-card{border-radius:var(--border-radius-lg);padding:1.25rem 1.4rem}
+.choice-card.cl{background:var(--bl-lt);border:2px solid var(--bl)}
+.choice-card.gpt{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary)}
+.choice-title{font-size:14px;font-weight:500;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+.choice-title.bl{color:var(--bl-dk)}.choice-title.gy{color:var(--color-text-primary)}
+.choice-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.choice-list li{font-size:12.5px;display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+.choice-list.bl li{color:var(--bl-dk)}.choice-list.gy li{color:var(--color-text-secondary)}
+.cl-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.cl-dot.bl{background:var(--bl)}.cl-dot.gy{background:var(--gy)}
+.final-reco{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem}
+.final-reco-label{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--color-text-secondary);text-transform:uppercase;margin:0 0 6px}
+.final-reco-text{font-size:13.5px;color:var(--color-text-secondary);margin:0;line-height:1.75}
+.final-reco-text strong{color:var(--color-text-primary)}
+</style>
+
+<div class="root">
+<div class="hero">
+  <p class="hero-label">Aide au choix — mai 2026</p>
+  <p class="hero-title">Quel plan Claude choisir<br>pour une SARL de 5 personnes ?</p>
+  <p class="hero-sub">Plans Claude · Comparatif ChatGPT · Simulateur de coût · Verdict formation & agents IA</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><p class="kpi-n accent">5</p><p class="kpi-l">Plans Claude disponibles</p></div>
+  <div class="kpi"><p class="kpi-n accent">5</p><p class="kpi-l">Min. requis pour Team</p></div>
+  <div class="kpi"><p class="kpi-n">200k</p><p class="kpi-l">tokens contexte Team</p></div>
+  <div class="kpi" id="kpi-cost"><p class="kpi-n" id="kpi-val" style="transition:color .35s">1 500 $</p><p class="kpi-l">Team Standard / an × 5</p></div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn on" onclick="ST('plans')">Plans Claude</button>
+  <button class="nav-btn" onclick="ST('vs')">Claude vs ChatGPT</button>
+  <button class="nav-btn" onclick="ST('sim')">Simulateur</button>
+  <button class="nav-btn" onclick="ST('gloss')">Glossaire</button>
+  <button class="nav-btn" onclick="ST('verdict')">Verdict</button>
+</nav>
+
+<div id="tp-plans" class="tab-content">
+  <p class="sec-divider">Sélectionne un plan pour voir le détail</p>
+  <div class="plan-grid">
+    <div class="plan-card" id="pc-free" style="--card-color:var(--gy)" onclick="SP('free','var(--gy)','#F1EFE8','#444441')">
+      <p class="plan-tag">Test uniquement</p><p class="plan-name">Gratuit</p>
+      <p class="plan-price">0 $<span class="plan-price-unit"> /mois</span></p><p class="plan-total">0 $ pour 5 personnes</p>
+      <ul class="plan-feats">
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Web · iOS · Android</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Recherche web</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>~20 messages / jour</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Pas de collaboration</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Pas d'admin équipe</li>
+      </ul>
+    </div>
+    <div class="plan-card" id="pc-pro" style="--card-color:var(--am)" onclick="SP('pro','var(--am)','var(--am-lt)','var(--am-dk)')">
+      <p class="plan-tag">Individuel</p><p class="plan-name">Pro</p>
+      <p class="plan-price">20 $<span class="plan-price-unit"> /mois</span></p><p class="plan-total">≈ 100 $ pour 5 personnes</p>
+      <ul class="plan-feats">
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>5× la capacité Gratuit</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Projets illimités</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Claude Code (terminal)</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Pas d'admin centralisé</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Pas de collaboration</li>
+      </ul>
+    </div>
+    <div class="plan-card star on" id="pc-team" style="--card-color:var(--bl)" onclick="SP('team','var(--bl)','var(--bl-lt)','var(--bl-dk)')">
+      <p class="plan-tag blue"><i class="ti ti-star fi" aria-hidden="true" style="font-size:11px;color:var(--bl)"></i> Recommandé SARL</p><p class="plan-name">Team Standard</p>
+      <p class="plan-price">25 $<span class="plan-price-unit"> /siège/mois</span></p><p class="plan-total">≈ 125 $ pour 5 personnes</p>
+      <ul class="plan-feats">
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Projets & knowledge base partagés</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>200 000 tokens de contexte</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Admin & facturation centrale</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Drive · Gmail · Slack · GitHub</li>
+        <li><i class="ti ti-alert-triangle fi mid" aria-hidden="true"></i>SSO partiel seulement</li>
+      </ul>
+    </div>
+    <div class="plan-card" id="pc-premium" style="--card-color:var(--tl)" onclick="SP('premium','var(--tl)','var(--tl-lt)','var(--tl-dk)')">
+      <p class="plan-tag">Dev & power users</p><p class="plan-name">Team Premium</p>
+      <p class="plan-price">125 $<span class="plan-price-unit"> /siège/mois</span></p><p class="plan-total">≈ 625 $ pour 5 personnes</p>
+      <ul class="plan-feats">
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Tout Team Standard</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Claude Code inclus</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Capacité niveau Max</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Analytics Claude Code</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Priorité nouveaux modèles</li>
+      </ul>
+    </div>
+    <div class="plan-card" id="pc-enterprise" style="--card-color:#3B6D11" onclick="SP('enterprise','#3B6D11','#EAF3DE','#27500A')">
+      <p class="plan-tag">Grandes structures</p><p class="plan-name">Enterprise</p>
+      <p class="plan-price" style="font-size:20px;margin-top:10px">Sur devis</p><p class="plan-total">Min. ~70 utilisateurs signalé</p>
+      <ul class="plan-feats">
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>SSO complet + SCIM</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Audit logs + Compliance API</li>
+        <li><i class="ti ti-check fi ok" aria-hidden="true"></i>Data residency Europe</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Surdimensionné pour 5</li>
+        <li><i class="ti ti-x fi no" aria-hidden="true"></i>Contrat annuel obligatoire</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="pd-free" class="detail-panel" style="display:none">
+    <div class="detail-header" id="dh-free"><div><p class="detail-title">Plan Gratuit</p><p class="detail-desc">Pour tester Claude — non adapté à un usage professionnel quotidien.</p></div></div>
+    <div class="detail-body"><div class="detail-grid"><div class="dg-item"><p class="dl">Limite</p><p class="dv">~20 messages / jour</p></div><div class="dg-item"><p class="dl">Modèles</p><p class="dv">Claude (accès restreint)</p></div><div class="dg-item"><p class="dl">Contexte</p><p class="dv">Standard limité</p></div><div class="dg-item"><p class="dl">Partage équipe</p><p class="dv">Non disponible</p></div></div><div class="insight"><div class="insight-icon" id="ii-free"><i class="ti ti-info-circle" aria-hidden="true"></i></div><p class="insight-text">Dès une utilisation quotidienne par 5 personnes, les limites sont atteintes en quelques heures. À utiliser uniquement pour évaluer avant souscription.</p></div></div>
+  </div>
+  <div id="pd-pro" class="detail-panel" style="display:none">
+    <div class="detail-header" id="dh-pro"><div><p class="detail-title">Plan Pro</p><p class="detail-desc">Idéal pour un travailleur indépendant — non conçu pour une équipe.</p></div></div>
+    <div class="detail-body"><div class="detail-grid"><div class="dg-item"><p class="dl">Capacité</p><p class="dv">5× le plan Gratuit</p></div><div class="dg-item"><p class="dl">Tarif annuel</p><p class="dv">≈ 17 $ / mois</p></div><div class="dg-item"><p class="dl">Claude Code</p><p class="dv">Inclus (terminal)</p></div><div class="dg-item"><p class="dl">Workspace</p><p class="dv">Google Workspace</p></div></div><div class="insight"><div class="insight-icon" id="ii-pro"><i class="ti ti-bulb" aria-hidden="true"></i></div><p class="insight-text"><strong id="is-pro">À noter :</strong> 5 abonnements Pro individuels (≈ 100 $/mois) coûtent presque autant que Team Standard (125 $/mois) — mais sans admin centralisé, sans projets partagés, et sans fenêtre de contexte étendue à 200 000 tokens.</p></div></div>
+  </div>
+  <div id="pd-team" class="detail-panel" style="display:block">
+    <div class="detail-header" id="dh-team"><div><p class="detail-title">Team Standard</p><p class="detail-desc">Le plan conçu pour les équipes — collaboration, admin, connecteurs métiers.</p></div><span class="detail-badge" id="db-team">Recommandé pour votre SARL</span></div>
+    <div class="detail-body"><div class="detail-grid"><div class="dg-item"><p class="dl">Minimum requis</p><p class="dv">5 membres (= votre SARL)</p></div><div class="dg-item"><p class="dl">Contexte</p><p class="dv">200 000 tokens</p></div><div class="dg-item"><p class="dl">Connecteurs</p><p class="dv">Drive · Gmail · Calendar · Slack · GitHub · M365</p></div><div class="dg-item"><p class="dl">Admin panel</p><p class="dv">Facturation, accès, rôles</p></div><div class="dg-item"><p class="dl">Projets partagés</p><p class="dv">Oui + knowledge base</p></div><div class="dg-item"><p class="dl">Accès prioritaire</p><p class="dv">Nouveaux modèles & features</p></div></div><div class="insight"><div class="insight-icon" id="ii-team"><i class="ti ti-file-text" aria-hidden="true"></i></div><p class="insight-text"><strong id="is-team">200 000 tokens, c'est quoi ?</strong> Un token ≈ ¾ d'un mot en français. 200 000 tokens ≈ 150 000 mots ≈ un roman de 500 pages dans une seule conversation — sans troncature. Idéal pour traiter un dossier complet, un programme Qualiopi ou une base de transcriptions.</p></div></div>
+  </div>
+  <div id="pd-premium" class="detail-panel" style="display:none">
+    <div class="detail-header" id="dh-premium"><div><p class="detail-title">Team Premium</p><p class="detail-desc">Pour les développeurs et les utilisateurs très intensifs.</p></div></div>
+    <div class="detail-body"><div class="detail-grid"><div class="dg-item"><p class="dl">Capacité</p><p class="dv">6,25× Pro (niveau Max)</p></div><div class="dg-item"><p class="dl">Claude Code</p><p class="dv">Inclus + analytics admin</p></div><div class="dg-item"><p class="dl">Dépenses</p><p class="dv">Plafonds par utilisateur</p></div><div class="dg-item"><p class="dl">Cowork</p><p class="dv">Automatisation desktop</p></div></div><div class="insight"><div class="insight-icon" id="ii-premium"><i class="ti ti-terminal-2" aria-hidden="true"></i></div><p class="insight-text"><strong id="is-premium">Claude Code</strong> = agent de développement en ligne de commande. Il lit, modifie et exécute du code dans tes projets. Pertinent si un membre construit des workflows n8n, des API ou des agents IA. Le mix <em>3 Standard + 2 Premium</em> est possible dans une même organisation.</p></div></div>
+  </div>
+  <div id="pd-enterprise" class="detail-panel" style="display:none">
+    <div class="detail-header" id="dh-enterprise"><div><p class="detail-title">Enterprise</p><p class="detail-desc">Conçu pour les grandes organisations — inadapté à une SARL de 5 personnes.</p></div></div>
+    <div class="detail-body"><div class="detail-grid"><div class="dg-item"><p class="dl">Min. utilisateurs</p><p class="dv">~70 (signalé)</p></div><div class="dg-item"><p class="dl">SSO / SCIM</p><p class="dv">Inclus nativement</p></div><div class="dg-item"><p class="dl">Compliance API</p><p class="dv">Logs d'audit, RGPD avancé</p></div><div class="dg-item"><p class="dl">Contrat</p><p class="dv">Annuel uniquement, sur devis</p></div></div><div class="insight"><div class="insight-icon" id="ii-enterprise"><i class="ti ti-shield" aria-hidden="true"></i></div><p class="insight-text"><strong id="is-enterprise">Data residency Europe</strong> et Compliance API deviennent nécessaires uniquement si un contrat client ou une réglementation sectorielle l'impose (HDS, finance, juridique). Pour la majorité des organismes de formation, Team Standard est suffisant.</p></div></div>
+  </div>
+</div>
+
+<div id="tp-vs" class="tab-content" style="display:none">
+  <div class="vs-header-row">
+    <div class="vs-head cl"><span style="font-size:11px;background:var(--bl-lt);color:var(--bl-dk);padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:8px">Recommandé</span><p class="vs-name">Claude Team Standard</p><p class="vs-by">Anthropic</p><p class="vs-price">25 $<sub> /siège/mois (annuel)</sub></p><p class="vs-total">125 $/mois · 1 500 $/an pour 5 pers.</p></div>
+    <div class="vs-mid-top">VS</div>
+    <div class="vs-head"><span style="font-size:11px;background:var(--color-background-secondary);color:var(--color-text-secondary);padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:8px">Concurrent</span><p class="vs-name">ChatGPT Business</p><p class="vs-by">OpenAI (ex-Team, renommé août 2025)</p><p class="vs-price">20 $<sub> /siège/mois (annuel)</sub></p><p class="vs-total">100 $/mois · 1 200 $/an pour 5 pers.</p></div>
+  </div>
+  <div class="vs-rows">
+    <div class="vs-cat">Prix</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell">Annuel 25 $/siège · Mensuel 30 $/siège<br><span style="font-size:11px">Min. 5 utilisateurs</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">→</span></div><div class="vs-cell-r win">Annuel 20 $/siège · Mensuel 25 $/siège<span class="win-tag">moins cher</span><br><span style="font-size:11px">Min. 2 utilisateurs</span></div>
+    <div class="vs-cat">Fenêtre contexte</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell win">200 000 tokens ≈ 500 pages<span class="win-tag">+56%</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">←</span></div><div class="vs-cell-r">128 000 tokens ≈ 320 pages<br><span style="font-size:11px">1M tokens sur Pro 200 $ seulement</span></div>
+    <div class="vs-cat">Modèles IA</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell">Claude Sonnet 4.6 · Opus 4.6 · Haiku 4.5<br><span style="font-size:11px">Raisonnement étendu inclus</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--gy)">≈</span></div><div class="vs-cell-r">GPT-5.5 · GPT-5.5 Thinking<br><span style="font-size:11px">Accès généreux aux modèles avancés</span></div>
+    <div class="vs-cat">Intégrations</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell win">Drive · Gmail · Google Calendar · Slack · GitHub · M365<span class="win-tag">+ Calendar</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">←</span></div><div class="vs-cell-r">Drive · SharePoint · Slack · GitHub<br><span style="font-size:11px">Pas de Google Calendar natif</span></div>
+    <div class="vs-cat">Confidentialité</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell win">Pas d'entraînement sur vos données</div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--gy)">= </span></div><div class="vs-cell-r win">Pas d'entraînement sur vos données</div>
+    <div class="vs-cat">Administration SSO</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell">Admin panel · facturation centrale<br><span style="font-size:11px;color:var(--am)">SSO partiel seulement</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">→</span></div><div class="vs-cell-r win">SAML/SSO · SCIM · 2FA forcée · RBAC<span class="win-tag">complet</span></div>
+    <div class="vs-cat">Automatisation & agents</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell win">API Anthropic + MCP servers natifs<span class="win-tag">écosystème</span><br><span style="font-size:11px">Claude Code sur Premium seat</span></div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">←</span></div><div class="vs-cell-r">Codex Agent inclus · API OpenAI</div>
+    <div class="vs-cat">Deep Research</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell">Recherche web + analyse documents</div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">→</span></div><div class="vs-cell-r win">Deep Research illimité inclus<span class="win-tag">illimité</span></div>
+    <div class="vs-cat">Multimédia</div><div class="vs-cat-mid"></div><div class="vs-cat-r"></div>
+    <div class="vs-cell">Analyse d'images · génération via artifacts</div><div class="vs-cell-mid"><span style="font-size:10px;color:var(--tl);font-weight:500">→</span></div><div class="vs-cell-r win">ChatGPT Images 2.0 + Sora vidéo<span class="win-tag">vidéo</span></div>
+  </div>
+  <div class="vs-foot">
+    <div class="vs-foot-cl"><p class="score-num bl">7,5 / 10</p><p class="score-sub">Contexte long · MCP · documents · rédaction</p></div>
+    <div class="vs-foot-mid"></div>
+    <div class="vs-foot-r"><p class="score-num gy">8,0 / 10</p><p class="score-sub">Prix · SSO · Deep Research · multimédia</p></div>
+  </div>
+</div>
+
+<div id="tp-sim" class="tab-content" style="display:none">
+  <div class="sim-box"><div class="sim-head" id="simHead"><label id="simLabel">Nombre d'utilisateurs :</label><input type="range" min="3" max="20" value="3" step="1" id="nU" style="flex:1;max-width:200px" oninput="UC()"><span class="sim-val" id="nL">3</span><span class="sim-caption" id="simCaption"></span></div><div class="sim-rows" id="sR"></div></div>
+  <div class="info-note"><i class="ti ti-info-circle" aria-hidden="true"></i><p><strong>Tarifs en USD, facturation annuelle.</strong> Pour l'euro, applique le taux du jour (≈ 0,92). L'API Anthropic (agents, automatisations) est facturée séparément au token — indépendamment de l'abonnement Team. Vérifie sur <a href="https://claude.ai/upgrade" target="_blank">claude.ai/upgrade</a>.</p></div>
+</div>
+
+<div id="tp-gloss" class="tab-content" style="display:none">
+  <p class="sec-divider">Comprendre les termes clés</p>
+  <div class="glossary">
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-database" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">Token — l'unité de mesure de l'IA</p><p class="glos-text">1 token ≈ ¾ d'un mot en français (≈ 1 mot en anglais). La <strong>fenêtre de contexte</strong> est la limite totale tokens d'une conversation (questions + réponses cumulées). En dessous de la limite, Claude commence à "oublier" le début. Team Standard : 200 000 tokens ≈ 150 000 mots ≈ 500 pages traitées sans troncature.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-layout-list" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">Projets partagés & knowledge base</p><p class="glos-text">Un projet regroupe documents, instructions personnalisées et historique de conversations. Sur Team, toute l'équipe contribue au même projet. Ex : un projet "Pédagogie" avec catalogue de formations, fiches modules, CV formateurs — Claude répond toujours depuis cette base partagée.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-circuit-switchboard" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">MCP (Model Context Protocol) — clé de l'automatisation</p><p class="glos-text">Protocole ouvert d'Anthropic qui connecte Claude à des outils externes : <strong>n8n, Supabase, Notion, ClickUp, Slack</strong>… C'est l'avantage structurant de Claude pour construire des agents et workflows automatisés. L'écosystème MCP est plus riche et natif chez Anthropic qu'OpenAI.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-robot" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">Agent IA — différence avec un chatbot</p><p class="glos-text">Un chatbot répond à des questions. Un <strong>agent IA</strong> accomplit des tâches en plusieurs étapes de façon autonome : lit des données, prend des décisions, appelle des outils, écrit dans une base, envoie des emails, puis rapporte le résultat. Stack recommandée pour une SARL : <strong>API Anthropic + n8n</strong>.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-shield" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">RGPD & confidentialité</p><p class="glos-text">Sur tous les <strong>plans payants</strong> Claude et ChatGPT Business, vos données ne sont pas utilisées pour entraîner les modèles. Pour les OF (données stagiaires, CPF, Qualiopi), Team Standard est suffisant. La data residency Europe (Enterprise) n'est nécessaire que si un contrat client ou une réglementation sectorielle l'impose.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-key" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">SSO (Single Sign-On)</p><p class="glos-text">Connexion unique avec les identifiants d'entreprise (Google Workspace, Microsoft Entra…). <strong>Team Standard</strong> n'inclut pas le SSO complet (SAML + SCIM). Si c'est un impératif IT, ChatGPT Business l'inclut dès le plan équipe — Claude nécessite Enterprise pour SSO complet.</p></div></div>
+    <div class="glos-item"><div class="glos-icon"><i class="ti ti-terminal-2" aria-hidden="true"></i></div><div class="glos-body"><p class="glos-title">Claude Code — l'agent développeur</p><p class="glos-text">Outil en ligne de commande : Claude lit, modifie et exécute du code dans tes projets. Inclus dans <strong>Pro et Team Premium</strong>. Pertinent si un membre gère les intégrations techniques (n8n, Supabase, API). Sur Standard, l'accès à l'API Anthropic reste disponible séparément pour les automatisations.</p></div></div>
+  </div>
+</div>
+
+<div id="tp-verdict" class="tab-content" style="display:none">
+  <div class="verdict-hero">
+    <p class="verdict-eyebrow">Verdict — SARL de formation professionnelle & agents IA</p>
+    <p class="verdict-headline">Claude Team Standard est le choix recommandé pour automatiser et développer des agents.</p>
+    <p class="verdict-body">L'écosystème MCP natif d'Anthropic + intégration n8n + fenêtre 200k tokens forme la stack la plus aboutie pour une SARL qui automatise ses processus et construit des agents IA en 2026. L'abonnement Team et l'API Anthropic sont indépendants et complémentaires.</p>
+  </div>
+  <p class="sec-divider" style="margin-bottom:14px">Six critères clés pour ce profil</p>
+  <div class="crit-grid">
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--bl)"></div><span class="crit-label">Documents longs</span></div><p class="crit-body">Programmes Qualiopi, bilans de compétences, supports pédagogiques — la fenêtre 200k tokens de Claude est décisive pour traiter un dossier complet sans troncature.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:92%;background:var(--bl)"></div></div><p class="crit-caption" style="color:var(--bl)">Claude nettement devant</p></div>
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--bl)"></div><span class="crit-label">Automatisation & agents</span></div><p class="crit-body">Protocole MCP natif, intégration n8n + Supabase mature, API structurée. Écosystème sans équivalent chez OpenAI pour ce cas d'usage.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:95%;background:var(--bl)"></div></div><p class="crit-caption" style="color:var(--bl)">Claude largement devant</p></div>
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--gy)"></div><span class="crit-label">RGPD & Qualiopi</span></div><p class="crit-body">Les deux plans protègent vos données. Team Standard suffit pour la grande majorité des OF. Aucune obligation de data residency pour la formation standard.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:75%;background:var(--gy)"></div></div><p class="crit-caption" style="color:var(--gy)">Équivalent</p></div>
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--am)"></div><span class="crit-label">Budget</span></div><p class="crit-body">ChatGPT Business est 25 % moins cher (300 $/an d'écart pour 5 pers.). Mais l'API Anthropic pour les agents est facturée séparément des deux côtés.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:60%;background:var(--am)"></div></div><p class="crit-caption" style="color:var(--am)">ChatGPT légèrement devant</p></div>
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--tl)"></div><span class="crit-label">Collaboration équipe</span></div><p class="crit-body">Projets partagés, knowledge base, instructions par projet. Claude intègre mieux Google Calendar. Les deux plans sont solides.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:80%;background:var(--tl)"></div></div><p class="crit-caption" style="color:var(--tl)">Légère avance Claude</p></div>
+    <div class="crit-card"><div class="crit-header"><div class="crit-dot" style="background:var(--gy)"></div><span class="crit-label">Création visuelle</span></div><p class="crit-body">ChatGPT Business intègre Sora (vidéo) et Images 2.0. Si votre OF produit du contenu marketing visuel, c'est un avantage notable.</p><div class="crit-bar-wrap"><div class="crit-bar" style="width:30%;background:var(--gy)"></div></div><p class="crit-caption" style="color:var(--gy)">ChatGPT devant</p></div>
+  </div>
+  <p class="sec-divider" style="margin-bottom:14px">Choisir selon votre situation</p>
+  <div class="choice-row">
+    <div class="choice-card cl"><p class="choice-title bl"><i class="ti ti-award" aria-hidden="true" style="font-size:16px"></i>Choisir Claude Team Standard</p><ul class="choice-list bl"><li><span class="cl-dot bl"></span>Automatiser avec n8n, Supabase, scripts (MCP natif)</li><li><span class="cl-dot bl"></span>Construire des agents IA (rapports auto, suivi stagiaires)</li><li><span class="cl-dot bl"></span>Traiter de longs documents pédagogiques ou Qualiopi</li><li><span class="cl-dot bl"></span>Utiliser Google Workspace (Calendar inclus nativement)</li><li><span class="cl-dot bl"></span>Privilégier la qualité rédactionnelle et le raisonnement</li></ul></div>
+    <div class="choice-card gpt"><p class="choice-title gy"><i class="ti ti-adjustments" aria-hidden="true" style="font-size:16px"></i>Envisager ChatGPT Business</p><ul class="choice-list gy"><li><span class="cl-dot gy"></span>Budget serré (économie de 300 $/an pour 5 pers.)</li><li><span class="cl-dot gy"></span>SSO complet requis immédiatement</li><li><span class="cl-dot gy"></span>Production intensive de visuels / vidéos (Sora)</li><li><span class="cl-dot gy"></span>Écosystème OpenAI déjà en place (GPTs, Codex)</li><li><span class="cl-dot gy"></span>Deep Research intensive pour veille ou benchmarks</li></ul></div>
+  </div>
+  <div class="final-reco">
+    <p class="final-reco-label">Recommandation nette</p>
+    <p class="final-reco-text"><strong>Claude Team Standard</strong> pour l'équipe au quotidien + <strong>API Anthropic</strong> (Sonnet 4.6 à 3 $/M tokens) pour les agents n8n et les automatisations. Les deux sont indépendants et complémentaires. La combinaison <strong>Claude + n8n + Supabase</strong> est la stack la plus documentée et la plus flexible pour une SARL de formation qui développe ses propres agents IA en 2026.</p>
+  </div>
+</div>
+</div>
+
+<script>
+const PLANS=[
+  {n:'Claude Team Standard',p:25,hi:true,note:'Recommandé'},
+  {n:'ChatGPT Business',p:20,hi:false,note:'Concurrent'},
+  {n:'Claude Team Premium',p:125,hi:false,note:'Avec Claude Code'},
+];
+function getTheme(n){
+  if(n<=5)return{bg:'var(--tl-lt)',lc:'var(--tl-dk)',vc:'var(--tl)',cap:'bon rapport pour une petite équipe',bc:'var(--tl)',rb:'rgba(29,158,117,.07)'};
+  if(n<=10)return{bg:'var(--bl-lt)',lc:'var(--bl-dk)',vc:'var(--bl)',cap:'équipe en croissance',bc:'var(--bl)',rb:'rgba(24,95,165,.07)'};
+  if(n<=15)return{bg:'var(--am-lt)',lc:'var(--am-dk)',vc:'var(--am)',cap:'équipe intermédiaire — pensez à négocier',bc:'var(--am)',rb:'rgba(186,117,23,.07)'};
+  return{bg:'#FCEBEB',lc:'#791F1F',vc:'#D85A30',cap:'grande équipe — envisagez Enterprise',bc:'#D85A30',rb:'rgba(216,90,48,.07)'};
+}
+function UC(){
+  const n=parseInt(document.getElementById('nU').value);
+  document.getElementById('nL').textContent=n;
+  const t=getTheme(n);
+  const h=document.getElementById('simHead');
+  h.style.background=t.bg;h.style.borderColor=t.bc;
+  document.getElementById('simLabel').style.color=t.lc;
+  document.getElementById('nL').style.color=t.vc;
+  document.getElementById('simCaption').textContent=t.cap;
+  document.getElementById('simCaption').style.color=t.lc;
+  const kv=document.getElementById('kpi-val');
+  document.getElementById('kpi-cost').style.background=t.bg+'55';
+  kv.textContent=(25*n*12).toLocaleString('fr-FR')+' $';
+  kv.style.color=t.vc;
+  const mx=125*n;let s='';
+  PLANS.forEach(p=>{
+    const m=p.p*n,a=m*12,pct=Math.round(m/mx*100);
+    const bg=p.hi?t.rb:'transparent',nc=p.hi?t.lc:'var(--color-text-secondary)',pc=p.hi?t.vc:'var(--color-text-primary)',bc=p.hi?t.bc:'var(--color-border-secondary)';
+    s+=`<div class="sim-row" style="background:${bg}"><div><span class="sim-name${p.hi?' hl':''}" style="color:${nc}">${p.n}</span><span class="sim-tag">${p.note}</span></div><div class="sim-bar-wrap"><div class="sim-bar" style="width:${pct}%;background:${bc}"></div></div><p class="sim-price" style="color:${pc}">${m.toLocaleString('fr-FR')} $/mois<br><span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">${a.toLocaleString('fr-FR')} $/an</span></p></div>`;
+  });
+  const d=5*n;s+=`<div class="sim-row" style="background:var(--color-background-secondary)"><span class="sim-name">Écart Standard vs ChatGPT</span><div></div><p class="sim-price" style="color:var(--am)">+${d.toLocaleString('fr-FR')} $/mois<br><span style="font-size:11px;font-weight:400">+${(d*12).toLocaleString('fr-FR')} $/an</span></p></div>`;
+  document.getElementById('sR').innerHTML=s;
+}
+
+const PLAN_COLORS={
+  free:{border:'var(--gy)',headerBg:'#F1EFE8',iconBg:'#F1EFE8',iconColor:'var(--gy)',strongColor:'#444441'},
+  pro:{border:'var(--am)',headerBg:'var(--am-lt)',iconBg:'var(--am-lt)',iconColor:'var(--am)',strongColor:'var(--am-dk)'},
+  team:{border:'var(--bl)',headerBg:'var(--bl-lt)',iconBg:'var(--bl-lt)',iconColor:'var(--bl)',strongColor:'var(--bl-dk)'},
+  premium:{border:'var(--tl)',headerBg:'var(--tl-lt)',iconBg:'var(--tl-lt)',iconColor:'var(--tl)',strongColor:'var(--tl-dk)'},
+  enterprise:{border:'#3B6D11',headerBg:'#EAF3DE',iconBg:'#EAF3DE',iconColor:'#3B6D11',strongColor:'#27500A'},
+};
+
+function SP(id,cardColor,headerBg,strongColor){
+  ['free','pro','team','premium','enterprise'].forEach(k=>{
+    const c=document.getElementById('pc-'+k);
+    const d=document.getElementById('pd-'+k);
+    if(c){c.classList.remove('on');if(k==='team')c.classList.add('star');else c.classList.remove('star');}
+    if(d)d.style.display='none';
+  });
+  const cc=document.getElementById('pc-'+id);
+  cc.classList.add('on');
+  if(id==='team')cc.classList.add('star');
+  const dd=document.getElementById('pd-'+id);
+  if(dd){
+    dd.style.display='block';
+    const pc=PLAN_COLORS[id];
+    dd.style.borderColor=pc.border;
+    const dh=document.getElementById('dh-'+id);
+    if(dh)dh.style.background=pc.headerBg;
+    const ii=document.getElementById('ii-'+id);
+    if(ii){ii.style.background=pc.iconBg;ii.style.color=pc.iconColor;}
+    const is=document.getElementById('is-'+id);
+    if(is)is.style.color=pc.strongColor;
+    const db=document.getElementById('db-'+id);
+    if(db){db.style.background=pc.headerBg;db.style.color=pc.strongColor;}
+    dd.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function ST(t){
+  ['plans','vs','sim','gloss','verdict'].forEach(id=>{
+    const el=document.getElementById('tp-'+id);
+    if(el)el.style.display=id===t?'':'none';
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn=>{
+    const map={plans:'plans',vs:'vs',sim:'simul',gloss:'gloss',verdict:'verdict'};
+    btn.classList.toggle('on',btn.textContent.toLowerCase().includes(map[t]));
+  });
+  if(t==='sim')UC();
+}
+
+SP('team','var(--bl)','var(--bl-lt)','var(--bl-dk)');
+UC();
+</script>
